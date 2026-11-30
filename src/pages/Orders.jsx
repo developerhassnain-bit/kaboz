@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 import Breadcrumbs from "../components/Breadcrumbs";
+import PriceText from "../components/ui/PriceText";
 import axios from "axios";
 
 const Orders = () => {
@@ -120,8 +121,7 @@ const Orders = () => {
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-kaboz-ink">
                     <p className="font-semibold">
-                      {currency}
-                      {item.price}
+                      <PriceText currency={currency} amount={item.price} />
                     </p>
                     <p className="text-kaboz-mute">Qty: {item.quantity}</p>
                     {(item.sku || item.selectedColor) && (

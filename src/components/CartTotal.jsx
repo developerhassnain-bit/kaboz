@@ -1,5 +1,6 @@
 import React, { useContext } from "react";
 import { ShopContext } from "../context/ShopContext";
+import PriceText from "./ui/PriceText";
 
 const CartTotal = ({ variant = "dark" }) => {
   const { currency, delivery_fee, getCartAmount } = useContext(ShopContext);
@@ -29,8 +30,7 @@ const CartTotal = ({ variant = "dark" }) => {
         >
           <span>Subtotal</span>
           <span>
-            {currency}
-            {subtotal.toFixed(2)}
+            <PriceText currency={currency} amount={subtotal.toFixed(2)} />
           </span>
         </div>
         <div
@@ -40,8 +40,7 @@ const CartTotal = ({ variant = "dark" }) => {
         >
           <span>Shipping fee</span>
           <span>
-            {currency}
-            {shipping.toFixed(2)}
+            <PriceText currency={currency} amount={shipping.toFixed(2)} />
           </span>
         </div>
         <div
@@ -53,8 +52,7 @@ const CartTotal = ({ variant = "dark" }) => {
         >
           <span>Total</span>
           <span className="text-kaboz-price">
-            {currency}
-            {total.toFixed(2)}
+            <PriceText currency={currency} amount={total.toFixed(2)} />
           </span>
         </div>
       </div>

@@ -17,6 +17,7 @@ import {
   SECURITY_HUB_PATH,
 } from "../utils/categoryLinks";
 import Breadcrumbs from "../components/Breadcrumbs";
+import PriceText from "../components/ui/PriceText";
 import { toast } from "react-toastify";
 import {
   isInWishlist,
@@ -515,13 +516,14 @@ const Product = () => {
           {hasPrice ? (
             <div className="mt-4 flex flex-wrap items-baseline gap-3">
               <p className="text-[28px] font-semibold leading-none text-kaboz-price sm:text-[32px]">
-                {currency}
-                {productData.price}
+                <PriceText currency={currency} amount={productData.price} />
               </p>
               {discountPercent ? (
                 <p className="text-base text-kaboz-faint line-through">
-                  {currency}
-                  {productData.originalPrice}
+                  <PriceText
+                    currency={currency}
+                    amount={productData.originalPrice}
+                  />
                 </p>
               ) : null}
             </div>
@@ -919,12 +921,13 @@ const Product = () => {
                 </p>
                 {hasPrice ? (
                   <p className="text-sm font-bold text-kaboz-price">
-                      {currency}
-                      {productData.price}
-                      {discountPercent ? (
+                    <PriceText currency={currency} amount={productData.price} />
+                    {discountPercent ? (
                       <span className="ml-2 text-xs font-normal text-kaboz-faint line-through">
-                        {currency}
-                        {productData.originalPrice}
+                        <PriceText
+                          currency={currency}
+                          amount={productData.originalPrice}
+                        />
                       </span>
                     ) : null}
                   </p>

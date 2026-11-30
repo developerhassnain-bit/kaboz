@@ -9,6 +9,7 @@ import {
   getDepartmentCategories,
 } from "../utils/categoryLinks";
 import { IconChevronDown } from "./ui/Icons";
+import PriceText from "./ui/PriceText";
 
 const MAX_RESULTS = 6;
 
@@ -149,8 +150,7 @@ const HeaderSearch = ({
                         {item.name}
                       </p>
                       <p className="text-xs text-kaboz-mute">
-                        {currency}
-                        {item.price}
+                        <PriceText currency={currency} amount={item.price} />
                       </p>
                     </div>
                   </button>

@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 import { normalizeCartItems } from "../utils/cartLines";
+import PriceText from "./ui/PriceText";
 
 const FREE_SHIPPING_THRESHOLD = 200;
 
@@ -196,8 +197,10 @@ const CartDrawer = () => {
                     ) : null}
 
                     <p className="mt-1 text-sm font-bold text-gray-900">
-                      {currency}
-                      {item.price.toFixed(2)}
+                      <PriceText
+                        currency={currency}
+                        amount={item.price.toFixed(2)}
+                      />
                     </p>
 
                     {/* Quantity Stepper & Multiplier */}
@@ -270,8 +273,7 @@ const CartDrawer = () => {
                 Subtotal:
               </span>
               <span className="text-lg font-bold text-kaboz-orange">
-                {currency}
-                {subtotal.toFixed(2)}
+                <PriceText currency={currency} amount={subtotal.toFixed(2)} />
               </span>
             </div>
 

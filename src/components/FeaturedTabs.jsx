@@ -248,7 +248,7 @@ const FeaturedCenter = ({ product, currency }) => {
             <img
               src={mainSrc}
               alt={product.name}
-              className="kb-img-pop h-[170%] w-[170%] max-w-none flex-shrink-0 object-contain"
+              className="kb-img-pop h-full w-full object-contain p-2"
               loading="lazy"
             />
           ) : null}

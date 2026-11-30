@@ -7,6 +7,7 @@ import CartTotal from "../components/CartTotal";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { makeCartLineKey, normalizeCartItems } from "../utils/cartLines";
 import { IconArrowRight } from "../components/ui/Icons";
+import PriceText from "../components/ui/PriceText";
 
 const Cart = () => {
   const { products, currency, cartItems, updateQuantity, navigate } =
@@ -131,8 +132,10 @@ const Cart = () => {
                         </p>
                       )}
                       <p className="mt-1 text-sm font-bold text-kaboz-price">
-                        {currency}
-                        {productData.price}
+                        <PriceText
+                          currency={currency}
+                          amount={productData.price}
+                        />
                       </p>
                     </div>
                   </div>

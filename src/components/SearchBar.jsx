@@ -2,6 +2,7 @@ import React, { useContext, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ShopContext } from '../context/ShopContext'
 import { assets } from '../assets/assets'
+import PriceText from './ui/PriceText'
 
 const MAX_RESULTS = 6
 
@@ -82,8 +83,7 @@ const SearchBar = () => {
                                                     {item.name}
                                                 </p>
                                                 <p className="text-xs text-gray-500">
-                                                    {currency}
-                                                    {item.price}
+                                                    <PriceText currency={currency} amount={item.price} />
                                                 </p>
                                             </div>
                                         </button>
