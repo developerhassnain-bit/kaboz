@@ -100,6 +100,7 @@ const DealOfTheDay = ({ preferredIds = [] }) => {
         >
           {deals.map((p, i) => {
             const pct = getDiscountPercent(p.price, p.originalPrice);
+            const modelNumber = (p.modelName || "").trim();
             const sold = 30 + ((i * 17) % 50);
             const available = 100 - sold;
             return (
@@ -125,19 +126,27 @@ const DealOfTheDay = ({ preferredIds = [] }) => {
                   ) : null}
                 </div>
                 <div className="p-3.5 sm:p-4">
-                  {p.category ? (
-                    <p className="text-[11px] text-kaboz-mute">{p.category}</p>
+                  {p.category || modelNumber ? (
+                    <p className="truncate text-xs text-kaboz-mute">
+                      {p.category}
+                      {p.category && modelNumber ? " · " : ""}
+                      {modelNumber ? (
+                        <span className="font-medium text-kaboz-ink/75">
+                          {modelNumber}
+                        </span>
+                      ) : null}
+                    </p>
                   ) : null}
-                  <p className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug text-kaboz-ink transition group-hover:text-kaboz-orange">
+                  <p className="mt-0.5 line-clamp-2 text-[17px] font-semibold leading-snug text-kaboz-ink transition group-hover:text-kaboz-orange sm:text-[19px]">
                     {p.name}
                   </p>
-                  <div className="mt-2 flex flex-wrap items-baseline gap-2">
-                    <span className="text-base font-bold text-kaboz-price">
+                  <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
+                    <span className="text-[26px] font-bold leading-none tracking-tight text-kaboz-price sm:text-[30px]">
                       <PriceText currency={currency} amount={p.price} />
                     </span>
                     {p.originalPrice &&
                     Number(p.originalPrice) > Number(p.price) ? (
-                      <span className="text-xs text-kaboz-faint line-through">
+                      <span className="text-[15px] text-kaboz-faint line-through sm:text-base">
                         <PriceText
                           currency={currency}
                           amount={p.originalPrice}
@@ -146,27 +155,27 @@ const DealOfTheDay = ({ preferredIds = [] }) => {
                     ) : null}
                   </div>
 
-                  <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-kaboz-mute">
+                  <div className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-kaboz-mute">
                     <span className="text-kaboz-red">Time&apos;s up!</span>
-                    <span className="rounded bg-kaboz-ink px-1.5 py-0.5 font-mono text-white">
+                    <span className="rounded bg-kaboz-ink px-2 py-0.5 font-mono text-xs text-white">
                       {pad(h)}
                     </span>
                     :
-                    <span className="rounded bg-kaboz-ink px-1.5 py-0.5 font-mono text-white">
+                    <span className="rounded bg-kaboz-ink px-2 py-0.5 font-mono text-xs text-white">
                       {pad(m)}
                     </span>
                     :
-                    <span className="rounded bg-kaboz-ink px-1.5 py-0.5 font-mono text-white">
+                    <span className="rounded bg-kaboz-ink px-2 py-0.5 font-mono text-xs text-white">
                       {pad(s)}
                     </span>
                   </div>
 
-                  <div className="mt-3">
-                    <div className="mb-1 flex justify-between text-[11px] text-kaboz-mute">
+                  <div className="mt-2">
+                    <div className="mb-1 flex justify-between text-xs text-kaboz-mute">
                       <span>Sold: {sold}</span>
                       <span>Available: {available}</span>
                     </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-kaboz-line">
+                    <div className="h-2 overflow-hidden rounded-full bg-kaboz-line">
                       <div
                         className="h-full rounded-full bg-kaboz-gold"
                         style={{ width: `${sold}%` }}

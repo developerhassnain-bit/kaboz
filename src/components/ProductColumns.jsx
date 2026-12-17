@@ -37,6 +37,7 @@ const CompactProduct = ({ product, currency }) => {
   if (!product) return null;
 
   const href = `/product/${product.slug || product._id}`;
+  const modelNumber = (product.modelName || "").trim();
   const needsColor = Array.isArray(product.curtainTypes)
     ? product.curtainTypes.some((t) => (t.colors || []).length > 0)
     : false;
@@ -76,10 +77,10 @@ const CompactProduct = ({ product, currency }) => {
   };
 
   return (
-    <div className="group/item relative flex gap-3 border-b border-kaboz-line py-3 last:border-b-0">
+    <div className="group/item relative flex gap-3.5 border-b border-kaboz-line py-3.5 last:border-b-0 sm:py-4">
       <Link
         to={href}
-        className="h-16 w-16 flex-shrink-0 overflow-hidden bg-white sm:h-[72px] sm:w-[72px]"
+        className="h-[88px] w-[88px] flex-shrink-0 overflow-hidden bg-white sm:h-[96px] sm:w-[96px]"
       >
         {product.image?.[0] ? (
           <img
@@ -92,22 +93,30 @@ const CompactProduct = ({ product, currency }) => {
       </Link>
 
       <div className="min-w-0 flex-1 self-center">
-        {product.category ? (
-          <p className="text-[11px] text-kaboz-mute">{product.category}</p>
+        {product.category || modelNumber ? (
+          <p className="truncate text-xs text-kaboz-mute sm:text-[13px]">
+            {product.category}
+            {product.category && modelNumber ? " · " : ""}
+            {modelNumber ? (
+              <span className="font-medium text-kaboz-ink/75">
+                {modelNumber}
+              </span>
+            ) : null}
+          </p>
         ) : null}
         <Link
           to={href}
-          className="line-clamp-2 text-[13px] font-semibold leading-snug text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price"
+          className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price sm:text-base"
         >
           {product.name}
         </Link>
-        <div className="mt-1 flex flex-wrap items-baseline gap-1.5">
-          <span className="text-sm font-bold text-kaboz-price">
+        <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
+          <span className="text-lg font-bold leading-none text-kaboz-price sm:text-[19px]">
             <PriceText currency={currency} amount={product.price} />
           </span>
           {product.originalPrice &&
           Number(product.originalPrice) > Number(product.price) ? (
-            <span className="text-xs text-kaboz-faint line-through">
+            <span className="text-xs text-kaboz-faint line-through sm:text-sm">
               <PriceText currency={currency} amount={product.originalPrice} />
             </span>
           ) : null}

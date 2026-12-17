@@ -139,15 +139,16 @@ const CompactRow = ({ product, currency }) => {
   if (!product) return null;
 
   const img = product.image?.[0];
+  const modelNumber = (product.modelName || "").trim();
   const onSale =
     product.originalPrice &&
     Number(product.originalPrice) > Number(product.price);
 
   return (
-    <div className="group/item relative flex gap-3 border-b border-kaboz-line py-3.5 last:border-b-0">
+    <div className="group/item relative flex gap-4 border-b border-kaboz-line py-4 last:border-b-0 sm:py-5">
       <Link
         to={href}
-        className="h-[78px] w-[78px] flex-shrink-0 overflow-hidden rounded-[4px] bg-white"
+        className="h-[110px] w-[110px] flex-shrink-0 overflow-hidden rounded-[4px] bg-white sm:h-[120px] sm:w-[120px]"
       >
         {img ? (
           <img
@@ -159,23 +160,29 @@ const CompactRow = ({ product, currency }) => {
         ) : null}
       </Link>
       <div className="min-w-0 flex-1 self-center">
-        {product.category ? (
-          <p className="text-[11px] leading-none text-kaboz-mute">
+        {product.category || modelNumber ? (
+          <p className="truncate text-[13px] leading-tight text-kaboz-mute sm:text-sm">
             {product.category}
+            {product.category && modelNumber ? " · " : ""}
+            {modelNumber ? (
+              <span className="font-medium text-kaboz-ink/75">
+                {modelNumber}
+              </span>
+            ) : null}
           </p>
         ) : null}
         <Link
           to={href}
-          className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price"
+          className="mt-1.5 line-clamp-2 text-base font-semibold leading-snug text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price sm:text-[17px]"
         >
           {product.name}
         </Link>
-        <div className="mt-1.5 flex flex-wrap items-baseline gap-1.5">
-          <span className="text-sm font-bold text-kaboz-price">
+        <div className="mt-2 flex flex-wrap items-baseline gap-2">
+          <span className="text-[20px] font-bold leading-none text-kaboz-price sm:text-[22px]">
             <PriceText currency={currency} amount={product.price} />
           </span>
           {onSale ? (
-            <span className="text-xs text-kaboz-faint line-through">
+            <span className="text-sm text-kaboz-faint line-through sm:text-[15px]">
               <PriceText currency={currency} amount={product.originalPrice} />
             </span>
           ) : null}
@@ -216,6 +223,7 @@ const FeaturedCenter = ({ product, currency }) => {
 
   if (!product) return null;
 
+  const modelNumber = (product.modelName || "").trim();
   const onSale =
     product.originalPrice &&
     Number(product.originalPrice) > Number(product.price);
@@ -282,21 +290,29 @@ const FeaturedCenter = ({ product, currency }) => {
 
       {/* Title + price — Onsus style */}
       <div className="mt-4">
-        {product.category ? (
-          <p className="text-[12px] text-kaboz-mute">{product.category}</p>
+        {product.category || modelNumber ? (
+          <p className="truncate text-[13px] text-kaboz-mute sm:text-sm">
+            {product.category}
+            {product.category && modelNumber ? " · " : ""}
+            {modelNumber ? (
+              <span className="font-medium text-kaboz-ink/75">
+                {modelNumber}
+              </span>
+            ) : null}
+          </p>
         ) : null}
         <Link
           to={href}
-          className="mt-1 block line-clamp-2 font-display text-lg font-semibold leading-snug text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price xl:text-xl"
+          className="mt-1 block line-clamp-2 font-display text-[22px] font-semibold leading-snug text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price sm:text-[24px] xl:text-[26px]"
         >
           {product.name}
         </Link>
-        <div className="mt-2 flex flex-wrap items-baseline gap-2">
-          <span className="text-2xl font-bold text-kaboz-price">
+        <div className="mt-2 flex flex-wrap items-baseline gap-2.5">
+          <span className="text-[28px] font-bold leading-none text-kaboz-price sm:text-[32px]">
             <PriceText currency={currency} amount={product.price} />
           </span>
           {onSale ? (
-            <span className="text-sm text-kaboz-faint line-through">
+            <span className="text-base text-kaboz-faint line-through sm:text-lg">
               <PriceText currency={currency} amount={product.originalPrice} />
             </span>
           ) : null}
@@ -436,7 +452,7 @@ const FeaturedTabs = ({
         </div>
 
         {/* Desktop Onsus 3-column layout */}
-        <div className="hidden items-center gap-8 lg:grid lg:grid-cols-[1fr_1.55fr_1fr] xl:gap-10">
+        <div className="hidden items-center gap-6 lg:grid lg:grid-cols-[1.15fr_1.4fr_1.15fr] xl:gap-8">
           <div className="min-w-0 self-center">
             {left.map((p) => (
               <CompactRow key={p._id} product={p} currency={currency} />

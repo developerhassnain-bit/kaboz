@@ -78,6 +78,7 @@ const BestSellerGrid = ({ preferredIds = [] }) => {
               compact
               date={item.date}
               hideDiscountBadge
+              largeText
             />
           ))}
         </div>

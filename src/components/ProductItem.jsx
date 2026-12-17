@@ -53,6 +53,7 @@ const ProductItem = ({
   modelName = "",
   reviews = [],
   hideDiscountBadge = false,
+  largeText = false,
 }) => {
   const { currency, addToCart } = useContext(ShopContext);
   const navigate = useNavigate();
@@ -316,23 +317,33 @@ const ProductItem = ({
 
         <div
           className={`flex flex-1 flex-col bg-transparent ${
-            compact ? "pt-2.5" : "pt-3"
+            largeText ? "pt-2" : compact ? "pt-2.5" : "pt-3"
           }`}
         >
-          {brandLabel ? (
-            <p className="mb-0.5 text-[11px] text-[#999]">
-              {brandLabel}
+          {brandLabel || category || modelLabel ? (
+            <p
+              className={`mb-0.5 truncate text-[#999] ${
+                largeText ? "text-xs" : "text-[11px]"
+              }`}
+            >
+              {brandLabel || category}
+              {(brandLabel || category) && modelLabel ? " · " : ""}
+              {modelLabel ? (
+                <span className="font-medium text-kaboz-ink/75">
+                  {modelLabel}
+                </span>
+              ) : null}
             </p>
-          ) : category ? (
-            <p className="mb-0.5 text-[11px] text-[#999]">{category}</p>
           ) : null}
 
           <Link to={`/product/${slug}`}>
             <h3
               className={`font-semibold leading-snug text-kaboz-ink transition hover:text-kaboz-orange ${
-                compact
-                  ? "line-clamp-2 min-h-[2.5em] text-[13px]"
-                  : "line-clamp-2 min-h-[2.7em] text-[14px]"
+                largeText
+                  ? "line-clamp-2 min-h-[2.4em] text-[16px] sm:text-[17px]"
+                  : compact
+                    ? "line-clamp-2 min-h-[2.5em] text-[13px]"
+                    : "line-clamp-2 min-h-[2.7em] text-[14px]"
               }`}
             >
               {name}
@@ -408,13 +419,27 @@ const ProductItem = ({
 
           <Link
             to={`/product/${slug}`}
-            className="mt-auto flex items-baseline gap-2 pt-2.5"
+            className={`mt-auto flex items-baseline gap-2 ${
+              largeText ? "pt-1.5" : "pt-2.5"
+            }`}
           >
-            <p className="text-[18px] font-bold tracking-tight text-kaboz-price sm:text-[20px]">
+            <p
+              className={`font-bold leading-none tracking-tight text-kaboz-price ${
+                largeText
+                  ? "text-[23px] sm:text-[26px]"
+                  : "text-[18px] sm:text-[20px]"
+              }`}
+            >
               <PriceText currency={currency} amount={price} />
             </p>
             {discountPercent ? (
-              <p className="text-xs text-kaboz-faint line-through sm:text-sm">
+              <p
+                className={`text-kaboz-faint line-through ${
+                  largeText
+                    ? "text-sm sm:text-[15px]"
+                    : "text-xs sm:text-sm"
+                }`}
+              >
                 <PriceText currency={currency} amount={originalPrice} />
               </p>
             ) : null}
