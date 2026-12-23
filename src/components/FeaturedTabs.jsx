@@ -173,7 +173,7 @@ const CompactRow = ({ product, currency }) => {
         ) : null}
         <Link
           to={href}
-          className="mt-1.5 line-clamp-2 text-base font-semibold leading-snug text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price sm:text-[17px]"
+          className="mt-1.5 block line-clamp-2 pb-0.5 text-base font-semibold leading-[1.42] text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price sm:text-[17px]"
         >
           {product.name}
         </Link>
@@ -303,7 +303,7 @@ const FeaturedCenter = ({ product, currency }) => {
         ) : null}
         <Link
           to={href}
-          className="mt-1 block line-clamp-2 font-display text-[22px] font-semibold leading-snug text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price sm:text-[24px] xl:text-[26px]"
+          className="mt-1 block line-clamp-2 pb-0.5 font-display text-[22px] font-semibold leading-[1.4] text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price sm:text-[24px] xl:text-[26px]"
         >
           {product.name}
         </Link>

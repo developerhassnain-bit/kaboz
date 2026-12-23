@@ -828,7 +828,7 @@ const Collection = () => {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-[1%] xl:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 xl:grid-cols-4">
                 {paginatedProducts.map((item) => (
                   <CatalogProductCard
                     key={item._id}

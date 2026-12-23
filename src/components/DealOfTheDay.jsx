@@ -137,7 +137,7 @@ const DealOfTheDay = ({ preferredIds = [] }) => {
                       ) : null}
                     </p>
                   ) : null}
-                  <p className="mt-0.5 line-clamp-2 text-[17px] font-semibold leading-snug text-kaboz-ink transition group-hover:text-kaboz-orange sm:text-[19px]">
+                  <p className="mt-0.5 line-clamp-2 pb-0.5 text-[17px] font-semibold leading-[1.42] text-kaboz-ink transition group-hover:text-kaboz-orange sm:text-[19px]">
                     {p.name}
                   </p>
                   <div className="mt-1.5 flex flex-wrap items-baseline gap-2">

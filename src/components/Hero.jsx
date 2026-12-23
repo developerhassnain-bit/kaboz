@@ -64,7 +64,7 @@ const DepartmentsPanel = ({ categories, isLoading }) => (
         ))}
       </span>
       <p className="truncate text-[14px] font-bold tracking-wide xl:text-[15px]">
-        All Departments
+        All Categories
       </p>
     </div>
 

@@ -88,12 +88,14 @@ const CatalogProductCard = ({
         </button>
       </div>
 
-      <div className="mt-3 flex min-h-[60px] flex-1 flex-col">
-        <h2 className="line-clamp-3 text-left text-[13px] font-medium leading-snug text-kaboz-ink transition group-hover:text-kaboz-orange md:text-[14px]">
-          {name}
-        </h2>
+      <div className="mt-3 flex flex-1 flex-col">
+        <div>
+          <h2 className="line-clamp-3 text-left text-[13px] font-medium leading-[1.45] pb-0.5 text-kaboz-ink transition group-hover:text-kaboz-orange md:text-[14px]">
+            {name}
+          </h2>
+        </div>
 
-        <div className="mt-3 flex flex-wrap items-baseline gap-2">
+        <div className="mt-auto flex flex-wrap items-baseline gap-2 pt-3">
           <span className="text-[19px] font-semibold leading-7 text-kaboz-orange sm:text-[22px]">
             <PriceText currency={currency} amount={price} />
           </span>

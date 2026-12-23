@@ -257,7 +257,7 @@ const Navbar = () => {
           <Link
             to="/collection"
             onClick={closeCats}
-            className="block px-4 py-2.5 text-sm font-semibold text-kaboz-purple hover:underline"
+            className="block px-4 py-2.5 text-sm font-bold text-black hover:underline"
           >
             <span className="inline-flex items-center gap-1">
               Shop all products
@@ -308,28 +308,6 @@ const Navbar = () => {
       {/* —— 1. Desktop utility bar (white) —— */}
       <div className="hidden border-b border-kaboz-line bg-white text-[12px] text-kaboz-mute md:block">
         <div className="kb-container flex h-10 items-center justify-between gap-4 lg:h-[42px]">
-          <p className="inline-flex items-center gap-1.5">
-            <svg
-              viewBox="0 0 24 24"
-              className="h-3.5 w-3.5 text-kaboz-slate"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              aria-hidden
-            >
-              <path d="M4 14v-1a8 8 0 0116 0v1" />
-              <path d="M4 14a2 2 0 002 2h1v-5H6a2 2 0 00-2 2zM20 14a2 2 0 01-2 2h-1v-5h1a2 2 0 012 2z" />
-              <path d="M9 19h6" />
-            </svg>
-            <span>{t("callUsForFree")}</span>
-            <a
-              href="tel:+971552693100"
-              className="font-semibold text-kaboz-red hover:text-kaboz-red-dark"
-            >
-              +971 55 269 3100
-            </a>
-          </p>
-
           <div className="flex items-center gap-5">
             <Link
               to="/blog"
@@ -368,7 +346,7 @@ const Navbar = () => {
                 <ul
                   role="listbox"
                   aria-label="Language"
-                  className="absolute right-0 top-full z-[210] mt-1 min-w-[140px] overflow-hidden rounded-[4px] border border-kaboz-line bg-white text-kaboz-ink shadow-mega mega-enter"
+                  className="absolute left-0 top-full z-[210] mt-1 min-w-[140px] overflow-hidden rounded-[4px] border border-kaboz-line bg-white text-kaboz-ink shadow-mega mega-enter"
                 >
                   {langOptions.map((opt, i) => (
                     <li
@@ -397,6 +375,9 @@ const Navbar = () => {
                 </ul>
               ) : null}
             </div>
+          </div>
+
+          <div className="flex items-center gap-5">
 
             {token ? (
               <div className="relative" ref={accountRef}>
@@ -589,7 +570,7 @@ const Navbar = () => {
                 {t("email")}{" "}
                 <a
                   href="mailto:sales@kaboz.ae"
-                  className="font-medium text-[#2563eb] transition hover:underline"
+                  className="font-medium text-kaboz-orange transition hover:text-kaboz-orange-dark"
                 >
                   sales@kaboz.ae
                 </a>

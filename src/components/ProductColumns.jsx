@@ -106,7 +106,7 @@ const CompactProduct = ({ product, currency }) => {
         ) : null}
         <Link
           to={href}
-          className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price sm:text-base"
+          className="mt-0.5 block line-clamp-2 pb-0.5 text-[15px] font-semibold leading-[1.42] text-kaboz-ink transition group-hover/item:text-kaboz-price group-focus-within/item:text-kaboz-price sm:text-base"
         >
           {product.name}
         </Link>

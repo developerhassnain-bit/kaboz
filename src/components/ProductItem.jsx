@@ -336,14 +336,14 @@ const ProductItem = ({
             </p>
           ) : null}
 
-          <Link to={`/product/${slug}`}>
+          <Link to={`/product/${slug}`} className="block">
             <h3
-              className={`font-semibold leading-snug text-kaboz-ink transition hover:text-kaboz-orange ${
+              className={`font-semibold leading-[1.42] pb-0.5 text-kaboz-ink transition hover:text-kaboz-orange ${
                 largeText
-                  ? "line-clamp-2 min-h-[2.4em] text-[16px] sm:text-[17px]"
+                  ? "line-clamp-2 min-h-[2.85em] text-[16px] sm:text-[17px]"
                   : compact
-                    ? "line-clamp-2 min-h-[2.5em] text-[13px]"
-                    : "line-clamp-2 min-h-[2.7em] text-[14px]"
+                    ? "line-clamp-2 min-h-[2.85em] text-[13px]"
+                    : "line-clamp-2 min-h-[2.85em] text-[14px]"
               }`}
             >
               {name}
