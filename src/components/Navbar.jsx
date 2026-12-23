@@ -584,50 +584,62 @@ const Navbar = () => {
       <div className="relative hidden border-b border-kaboz-line bg-[#eeeeee] md:block">
         <div className="kb-container flex h-[48px] items-center justify-between gap-4 lg:h-[52px]">
           <nav
-            className="relative flex h-full flex-1 items-center gap-0.5 overflow-visible"
+            className="relative flex h-full flex-1 items-center overflow-visible"
             aria-label="Primary"
             ref={catsRef}
             onMouseLeave={() => {
               if (window.matchMedia("(hover: hover)").matches) closeCats();
             }}
           >
-            {MAIN_LINKS.map((link) => {
+            {MAIN_LINKS.map((link, idx) => {
+              const divider =
+                idx > 0 ? (
+                  <span
+                    className="h-4 w-px shrink-0 bg-[#b8bec7]"
+                    aria-hidden="true"
+                  />
+                ) : null;
+              const padCls =
+                idx === 0 ? "pl-0 pr-5 lg:pr-6" : "px-5 lg:px-6";
+
               if (link.mega) {
                 return (
-                  <div
-                    key={link.to}
-                    className="relative flex h-full items-center"
-                    onMouseEnter={() => {
-                      if (window.matchMedia("(hover: hover)").matches) {
-                        setPageOpen(false);
-                        setCatsOpen(true);
-                        if (!activeCatId && navCategories[0]) {
-                          setActiveCatId(navCategories[0]._id);
-                        }
-                      }
-                    }}
-                  >
-                    <NavLink
-                      to={link.to}
-                      className={({ isActive }) =>
-                        `flex h-full items-center px-3 text-[14px] font-semibold transition lg:px-3.5 lg:text-[15px] ${
-                          isActive || catsOpen
-                            ? "text-kaboz-purple"
-                            : "text-kaboz-ink hover:text-kaboz-purple"
-                        }`
-                      }
-                      onClick={() => {
-                        if (!window.matchMedia("(hover: hover)").matches) {
-                          setCatsOpen((v) => !v);
-                          if (navCategories[0])
+                  <React.Fragment key={link.to}>
+                    {divider}
+                    <div
+                      className="relative flex h-full items-center"
+                      onMouseEnter={() => {
+                        if (window.matchMedia("(hover: hover)").matches) {
+                          setPageOpen(false);
+                          setCatsOpen(true);
+                          if (!activeCatId && navCategories[0]) {
                             setActiveCatId(navCategories[0]._id);
+                          }
                         }
                       }}
                     >
-                      {t(link.labelKey)}
-                    </NavLink>
-                    {megaMenu}
-                  </div>
+                      <NavLink
+                        to={link.to}
+                        className={({ isActive }) =>
+                          `flex h-full items-center ${padCls} text-[14px] font-semibold transition lg:text-[15px] ${
+                            isActive || catsOpen
+                              ? "text-kaboz-purple"
+                              : "text-kaboz-ink hover:text-kaboz-purple"
+                          }`
+                        }
+                        onClick={() => {
+                          if (!window.matchMedia("(hover: hover)").matches) {
+                            setCatsOpen((v) => !v);
+                            if (navCategories[0])
+                              setActiveCatId(navCategories[0]._id);
+                          }
+                        }}
+                      >
+                        {t(link.labelKey)}
+                      </NavLink>
+                      {megaMenu}
+                    </div>
+                  </React.Fragment>
                 );
               }
 
@@ -638,29 +650,30 @@ const Navbar = () => {
                     location.pathname.startsWith(`${c.to}/`)
                 );
                 return (
-                  <div
-                    key="page"
-                    className="relative flex h-full items-center"
-                    ref={pageRef}
-                    onMouseEnter={() => {
-                      if (window.matchMedia("(hover: hover)").matches) {
-                        closeCats();
-                        setPageOpen(true);
-                      }
-                    }}
-                    onMouseLeave={() => {
-                      if (window.matchMedia("(hover: hover)").matches) {
-                        setPageOpen(false);
-                      }
-                    }}
-                  >
-                    <button
-                      type="button"
-                      className={`relative flex h-full items-center px-3 text-[14px] font-semibold transition lg:px-3.5 lg:text-[15px] ${
-                        pageActive || pageOpen
-                          ? "text-kaboz-purple after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-kaboz-purple lg:after:left-3.5 lg:after:right-3.5"
-                          : "text-kaboz-ink hover:text-kaboz-purple"
-                      }`}
+                  <React.Fragment key="page">
+                    {divider}
+                    <div
+                      className="relative flex h-full items-center"
+                      ref={pageRef}
+                      onMouseEnter={() => {
+                        if (window.matchMedia("(hover: hover)").matches) {
+                          closeCats();
+                          setPageOpen(true);
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (window.matchMedia("(hover: hover)").matches) {
+                          setPageOpen(false);
+                        }
+                      }}
+                    >
+                      <button
+                        type="button"
+                        className={`relative flex h-full items-center ${padCls} text-[14px] font-semibold transition lg:text-[15px] ${
+                          pageActive || pageOpen
+                            ? "text-kaboz-purple after:absolute after:bottom-0 after:left-5 after:right-5 after:h-[2px] after:bg-kaboz-purple lg:after:left-6 lg:after:right-6"
+                            : "text-kaboz-ink hover:text-kaboz-purple"
+                        }`}
                       aria-expanded={pageOpen}
                       aria-haspopup="menu"
                       onClick={() => {
@@ -697,25 +710,28 @@ const Navbar = () => {
                         ))}
                       </div>
                     ) : null}
-                  </div>
+                    </div>
+                  </React.Fragment>
                 );
               }
 
               return (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end={link.to === "/"}
-                  className={({ isActive }) =>
-                    `flex h-full items-center px-3 text-[14px] font-semibold transition lg:px-3.5 lg:text-[15px] ${
-                      isActive
-                        ? "text-kaboz-purple"
-                        : "text-kaboz-ink hover:text-kaboz-purple"
-                    }`
-                  }
-                >
-                  {t(link.labelKey)}
-                </NavLink>
+                <React.Fragment key={link.to}>
+                  {divider}
+                  <NavLink
+                    to={link.to}
+                    end={link.to === "/"}
+                    className={({ isActive }) =>
+                      `flex h-full items-center ${padCls} text-[14px] font-semibold transition lg:text-[15px] ${
+                        isActive
+                          ? "text-kaboz-purple"
+                          : "text-kaboz-ink hover:text-kaboz-purple"
+                      }`
+                    }
+                  >
+                    {t(link.labelKey)}
+                  </NavLink>
+                </React.Fragment>
               );
             })}
           </nav>

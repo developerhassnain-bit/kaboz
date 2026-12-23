@@ -136,66 +136,66 @@ const Services = () => {
         items={[{ label: "Home", to: "/" }, { label: "Services" }]}
       />
 
-      {/* FAQ/Blog-style centered intro */}
-      <header className="mx-auto max-w-3xl pb-8 text-center sm:pb-10">
-        <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-kaboz-ink sm:text-[40px] lg:text-[50px]">
-          Our Services
-        </h1>
-        <p className="mt-3 text-[14px] text-kaboz-mute sm:text-[15px]">
-          Security, living, and project installation across the UAE — choose a
-          service to learn more.
-        </p>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-4 xl:grid-cols-[260px_minmax(0,1fr)]">
+        {/* FAQ/Blog-style centered intro */}
+        <header className="mx-auto w-full max-w-3xl pb-2 text-center lg:col-start-2 lg:row-start-1">
+          <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-kaboz-ink sm:text-[40px] lg:text-[50px]">
+            Our Services
+          </h1>
+          <p className="mt-2 text-[14px] text-kaboz-mute sm:text-[15px]">
+            Security, living, and project installation across the UAE — choose a
+            service to learn more.
+          </p>
 
-        <form
-          onSubmit={(e) => e.preventDefault()}
-          className="mx-auto mt-6 flex max-w-xl items-stretch overflow-hidden rounded-[6px] border border-kaboz-line bg-white shadow-sm"
-        >
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search services…"
-            className="min-w-0 flex-1 border-0 bg-transparent px-4 py-3 text-[14px] text-kaboz-ink outline-none placeholder:text-kaboz-mute"
-            aria-label="Search services"
-          />
-          <button
-            type="submit"
-            className="flex w-12 flex-shrink-0 items-center justify-center bg-kaboz-orange text-white transition hover:bg-kaboz-orange-dark"
-            aria-label="Search"
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="mx-auto mt-6 flex max-w-xl items-stretch overflow-hidden rounded-[6px] border border-kaboz-line bg-white shadow-sm"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search services…"
+              className="min-w-0 flex-1 border-0 bg-transparent px-4 py-3 text-[14px] text-kaboz-ink outline-none placeholder:text-kaboz-mute"
+              aria-label="Search services"
+            />
+            <button
+              type="submit"
+              className="flex w-12 flex-shrink-0 items-center justify-center bg-kaboz-orange text-white transition hover:bg-kaboz-orange-dark"
+              aria-label="Search"
             >
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
-            </svg>
-          </button>
-        </form>
-      </header>
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+              </svg>
+            </button>
+          </form>
+        </header>
 
-      {isLoading ? (
-        <p className="py-16 text-center text-sm text-kaboz-mute">
-          Loading services…
-        </p>
-      ) : services.length === 0 ? (
-        <p className="border border-dashed border-kaboz-line bg-kaboz-soft px-4 py-14 text-center text-sm text-kaboz-mute">
-          No services available right now.
-        </p>
-      ) : (
-        <>
-          {/* Hot Topics-style sidebar + detail (FAQ) / list+sidebar (Blog) */}
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[260px_minmax(0,1fr)]">
-            <aside className="lg:sticky lg:top-28 lg:self-start">
+        {isLoading ? (
+          <p className="py-16 text-center text-sm text-kaboz-mute lg:col-start-2 lg:row-start-2">
+            Loading services…
+          </p>
+        ) : services.length === 0 ? (
+          <p className="border border-dashed border-kaboz-line bg-kaboz-soft px-4 py-14 text-center text-sm text-kaboz-mute lg:col-start-2 lg:row-start-2">
+            No services available right now.
+          </p>
+        ) : (
+          <>
+            {/* Hot Topics-style sidebar + detail (FAQ) / list+sidebar (Blog) */}
+            <aside className="lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-6 lg:self-start">
               <h2 className="text-[16px] font-bold text-kaboz-ink sm:text-[17px]">
                 Services
               </h2>
               <ul
-                className="mt-4 space-y-0 border-t border-kaboz-line"
+                className="mt-2.5 space-y-0 border-t border-kaboz-line"
                 role="tablist"
               >
                 {filteredServices.map((service) => {
@@ -240,7 +240,7 @@ const Services = () => {
               </div>
             </aside>
 
-            <div className="min-w-0">
+            <div className="min-w-0 lg:col-start-2 lg:row-start-2">
               {activeService ? (
                 <article
                   id={activeService.slug || activeService._id}
@@ -346,10 +346,9 @@ const Services = () => {
                 </p>
               )}
             </div>
-          </div>
 
           {/* How it works — clean section like FAQ/blog spacing */}
-          <section className="mt-14 border-t border-kaboz-line pt-10 sm:mt-16 sm:pt-12">
+          <section className="mt-14 border-t border-kaboz-line pt-10 sm:mt-16 sm:pt-12 lg:col-span-2">
             <div className="mb-8 max-w-2xl text-left sm:mx-auto sm:text-center sm:mb-10">
               <h2 className="text-[22px] font-semibold text-kaboz-ink sm:text-[26px]">
                 How it works
@@ -386,7 +385,7 @@ const Services = () => {
             </div>
           </section>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-kaboz-line bg-[#fafafa] px-5 py-4 sm:mt-12">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-kaboz-line bg-[#fafafa] px-5 py-4 sm:mt-12 lg:col-span-2">
             <div>
               <p className="text-sm font-bold text-kaboz-ink">
                 Ready to get started?
@@ -404,6 +403,7 @@ const Services = () => {
           </div>
         </>
       )}
+      </div>
     </div>
   );
 };

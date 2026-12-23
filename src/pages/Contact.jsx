@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { toast } from "react-toastify";
 import Breadcrumbs from "../components/Breadcrumbs";
-import RecentlyViewed from "../components/RecentlyViewed";
 
 const ADDRESS_SHORT = "Amber Gem Tower - 2602, Al Rashidiya 3, Ajman";
 const ADDRESS_FULL =
@@ -281,8 +280,6 @@ const Contact = () => {
             </li>
           </ul>
         </section>
-
-        <RecentlyViewed />
       </div>
     </div>
   );

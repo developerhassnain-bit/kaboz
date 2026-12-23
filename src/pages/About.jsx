@@ -59,25 +59,25 @@ const About = () => {
         items={[{ label: "Home", to: "/" }, { label: "About us" }]}
       />
 
-      {/* Onsus FAQ/Blog-style centered intro */}
-      <header className="mx-auto max-w-3xl pb-8 text-center sm:pb-10">
-        <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-kaboz-ink sm:text-[40px] lg:text-[50px]">
-          About us
-        </h1>
-        <p className="mt-3 text-[14px] text-kaboz-mute sm:text-[15px]">
-          Security, IT & living essentials for the UAE — genuine products and
-          dependable support.
-        </p>
-      </header>
-
       {/* Hot Topics sidebar + content */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[260px_minmax(0,1fr)]">
-        <aside className="lg:sticky lg:top-28 lg:self-start">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-4 xl:grid-cols-[260px_minmax(0,1fr)]">
+        {/* Onsus FAQ/Blog-style centered intro */}
+        <header className="mx-auto w-full max-w-3xl pb-2 text-center lg:col-start-2 lg:row-start-1">
+          <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-kaboz-ink sm:text-[40px] lg:text-[50px]">
+            About us
+          </h1>
+          <p className="mt-2 text-[14px] text-kaboz-mute sm:text-[15px]">
+            Security, IT & living essentials for the UAE — genuine products and
+            dependable support.
+          </p>
+        </header>
+
+        <aside className="lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-6 lg:self-start">
           <h2 className="text-[16px] font-bold text-kaboz-ink sm:text-[17px]">
             About Kaboz
           </h2>
           <ul
-            className="mt-4 space-y-0 border-t border-kaboz-line"
+            className="mt-2.5 space-y-0 border-t border-kaboz-line"
             role="tablist"
           >
             {SECTIONS.map((section) => {
@@ -101,29 +101,9 @@ const About = () => {
               );
             })}
           </ul>
-
-          <div className="mt-8 hidden space-y-0 border-t border-kaboz-line pt-4 lg:block">
-            <p className="mb-2 text-[13px] font-bold text-kaboz-ink">
-              Quick links
-            </p>
-            {[
-              { to: "/collection", label: "Shop" },
-              { to: "/services", label: "Services" },
-              { to: "/faq", label: "FAQs" },
-              { to: "/contact", label: "Contact" },
-            ].map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className="flex items-center border-b border-kaboz-line py-2.5 text-[14px] font-medium text-kaboz-ink transition hover:text-kaboz-orange"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
         </aside>
 
-        <div className="min-w-0">
+        <div className="min-w-0 lg:col-start-2 lg:row-start-2">
           <h3 className="text-[20px] font-semibold text-kaboz-ink sm:text-[22px]">
             {active.title}
           </h3>
